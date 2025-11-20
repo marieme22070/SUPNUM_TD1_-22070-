@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://soa.td1.com/serveurs"
+           xmlns:tns="http://soa.td1.com/serveurs"
+           elementFormDefault="qualified">
+
+    <!-- Type pour un serveur -->
+    <xs:complexType name="serveur">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="statut" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Type pour créer un serveur -->
+    <xs:complexType name="creerServeurRequest">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="creerServeurResponse">
+        <xs:sequence>
+            <xs:element name="serveur" type="tns:serveur"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Type pour lister les serveurs -->
+    <xs:complexType name="listerServeursRequest">
+        <xs:sequence/>
+    </xs:complexType>
+
+    <xs:complexType name="listerServeursResponse">
+        <xs:sequence>
+            <xs:element name="serveur" type="tns:serveur" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Type pour renommer un serveur -->
+    <xs:complexType name="renommerServeurRequest">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="nouveauNom" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="renommerServeurResponse">
+        <xs:sequence>
+            <xs:element name="serveur" type="tns:serveur"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Type pour récupérer le statut -->
+    <xs:complexType name="getStatutRequest">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="getStatutResponse">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="statut" type="xs:boolean"/>
+            <xs:element name="statutTexte" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Type pour démarrer un serveur -->
+    <xs:complexType name="demarrerServeurRequest">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="demarrerServeurResponse">
+        <xs:sequence>
+            <xs:element name="serveur" type="tns:serveur"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Type pour arrêter un serveur -->
+    <xs:complexType name="arreterServeurRequest">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="arreterServeurResponse">
+        <xs:sequence>
+            <xs:element name="serveur" type="tns:serveur"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Type pour supprimer un serveur -->
+    <xs:complexType name="supprimerServeurRequest">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="supprimerServeurResponse">
+        <xs:sequence>
+            <xs:element name="message" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Type pour les erreurs -->
+    <xs:complexType name="erreur">
+        <xs:sequence>
+            <xs:element name="message" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Éléments de requête -->
+    <xs:element name="creerServeurRequest" type="tns:creerServeurRequest"/>
+    <xs:element name="creerServeurResponse" type="tns:creerServeurResponse"/>
+    <xs:element name="listerServeursRequest" type="tns:listerServeursRequest"/>
+    <xs:element name="listerServeursResponse" type="tns:listerServeursResponse"/>
+    <xs:element name="renommerServeurRequest" type="tns:renommerServeurRequest"/>
+    <xs:element name="renommerServeurResponse" type="tns:renommerServeurResponse"/>
+    <xs:element name="getStatutRequest" type="tns:getStatutRequest"/>
+    <xs:element name="getStatutResponse" type="tns:getStatutResponse"/>
+    <xs:element name="demarrerServeurRequest" type="tns:demarrerServeurRequest"/>
+    <xs:element name="demarrerServeurResponse" type="tns:demarrerServeurResponse"/>
+    <xs:element name="arreterServeurRequest" type="tns:arreterServeurRequest"/>
+    <xs:element name="arreterServeurResponse" type="tns:arreterServeurResponse"/>
+    <xs:element name="supprimerServeurRequest" type="tns:supprimerServeurRequest"/>
+    <xs:element name="supprimerServeurResponse" type="tns:supprimerServeurResponse"/>
+
+</xs:schema>
