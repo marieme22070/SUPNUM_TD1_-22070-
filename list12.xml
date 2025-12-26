@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://www.w3.org/2003/05/soap-envelope"
+              xmlns:ser="http://soa.td1.com/serveurs">
+  <env:Header/>
+  <env:Body>
+    <ser:listerServeursRequest/>
+  </env:Body>
+</env:Envelope>

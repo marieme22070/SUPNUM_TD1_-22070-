@@ -65,9 +65,14 @@ public class ServeurController {
         )
     })
     @GetMapping
-    public ResponseEntity<List<Serveur>> listerTousLesServeurs() {
-        List<Serveur> serveurs = serveurService.listerTousLesServeurs();
-        return ResponseEntity.ok(serveurs);
+    public ResponseEntity<?> listerTousLesServeurs() {
+        try {
+            List<Serveur> serveurs = serveurService.listerTousLesServeurs();
+            return ResponseEntity.ok(serveurs);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new ErrorResponseDTO("Erreur lors de la récupération des serveurs: " + e.getMessage()));
+        }
     }
     
     @Operation(
